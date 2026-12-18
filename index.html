@@ -1,219 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-    <title>Vyttor Camillo | Portfólio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vyttor Camillo — Desenvolvimento de software</title>
+  <meta name="description" content="Portfólio de Vyttor Camillo, líder de suporte na GSoft. Projetos em desenvolvimento web, análise de dados e IoT.">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    const root = document.documentElement;
+    function preference(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        return localStorage.getItem(key);
+      } catch { return null; }
+    }
+    root.dataset.theme = preference('theme') === 'dark' ? 'dark' : 'light';
+    if (preference('lang') === 'en') root.lang = 'en';
+  </script>
 </head>
-
-<body>
-
-    <header class="fade-in">
-        <div class="top-controls">
-            <button id="lang-toggle" class="theme-btn">
-                <i class="fa-solid fa-language"></i> EN
-            </button>
-            <button id="theme-toggle" class="theme-btn">
-                <i class="fa-solid fa-sun"></i> Modo Claro
-            </button>
-        </div>
-
-        <h1>Vyttor Camillo</h1>
-        <p id="hero-subtitle">
-            <i class="fa-solid fa-headset"></i> Suporte Técnico N2 | <i class="fa-solid fa-laptop-code"></i> Estudante de ADS | <i class="fa-solid fa-shield-halved"></i> Cybersegurança
-        </p>
-
-        <div class="header-actions">
-            <a href="CV/Vyttor Ramos Curriculo.pdf" download class="btn btn-primary">
-                <i class="fa-solid fa-file-pdf"></i> <span data-i18n="downloadCv">Baixar Currículo</span>
-            </a>
-        </div>
-    </header>
-
-    <section class="fade-in" style="animation-delay: 0.2s;">
-        <h2 data-i18n="aboutTitle"><i class="fa-solid fa-user-tie"></i> Sobre Mim</h2>
-        <p class="about-text" data-i18n="aboutText">
-            Estudante de Análise e Desenvolvimento de Sistemas pelo SENAI Félix Guisard e Suporte Técnico N2, com vivência prática em infraestrutura, controle de acesso e vulnerabilidades operacionais. Possuo sólida base em Python, C++, SQL, redes e boas práticas de segurança, com o objetivo de direcionar minha carreira para Cybersegurança. Já desenvolvi diversos sistemas na prática, destacando-se plataformas de gestão de documentação e painéis interativos para análise de TMA.
-        </p>
-
-        <h3 class="skills-title" data-i18n="skillsTitle">Principais Habilidades</h3>
-        <div class="skills-container">
-            <span class="skill-tag"><i class="fa-brands fa-python"></i> Python</span>
-            <span class="skill-tag"><i class="fa-solid fa-code"></i> C++</span>
-            <span class="skill-tag"><i class="fa-solid fa-database"></i> SQL</span>
-            <span class="skill-tag"><i class="fa-brands fa-react"></i> React</span>
-            <span class="skill-tag"><i class="fa-solid fa-shield-halved"></i> InfoSec</span>
-        </div>
-    </section>
-
-    <section class="fade-in" style="animation-delay: 0.4s;">
-        <h2 data-i18n="projectsTitle"><i class="fa-solid fa-folder-open"></i> Projetos em Destaque</h2>
-
-        <div class="projects-grid">
-            <div class="card">
-                <h3><i class="fa-solid fa-ship"></i> Batalha Naval</h3>
-                <div class="project-tags">
-                    <span class="tag">C++</span>
-                    <span class="tag" data-i18n="tagDataStruct">Estruturas de Dados</span>
-                </div>
-                <p data-i18n="projectNavalDesc">Desenvolvimento de um jogo de batalha naval utilizando apenas C++ com foco detalhado em estruturas de dados.</p>
-                <a href="https://github.com/VyttorRamos/Batalha-Naval-Estruturas-de-dados" target="_blank" class="btn">
-                    <i class="fa-brands fa-github"></i> <span data-i18n="btnCode">Ver Código</span>
-                </a>
-            </div>
-
-            <div class="card">
-                <h3><i class="fa-solid fa-book-bookmark"></i> Book Finder</h3>
-                <div class="project-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Machine Learning</span>
-                </div>
-                <p data-i18n="projectBookDesc">Sistema para gerenciamento de uma biblioteca com motor de recomendação inteligente, focado no BackEnd.</p>
-                <a href="https://github.com/VyttorRamos/BookFinder" target="_blank" class="btn">
-                    <i class="fa-brands fa-github"></i> <span data-i18n="btnCode">Ver Código</span>
-                </a>
-            </div>
-
-            <div class="card">
-                <h3><i class="fa-solid fa-car-side"></i> SmartDrive</h3>
-                <div class="project-tags">
-                    <span class="tag">React</span>
-                    <span class="tag">C</span>
-                    <span class="tag">IoT</span>
-                </div>
-                <p data-i18n="projectDriveDesc">Sistema de monitoramento de velocidade para estacionamentos reais integrando hardware (IoT) e frontend.</p>
-                <a href="https://github.com/VyttorRamos/SmartDrive" target="_blank" class="btn">
-                    <i class="fa-brands fa-github"></i> <span data-i18n="btnCode">Ver Código</span>
-                </a>
-            </div>
-
-            <div class="card">
-                <h3><i class="fa-solid fa-floppy-disk"></i> SaveMemories</h3>
-                <div class="project-tags">
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">HTML | CSS</span>
-                    <span class="tag">MySQL</span>
-                </div>
-                <p data-i18n="projectMemoriesDesc">Desenvolvimento de um sistema para armazenar e gerenciar suas memórias com fotos, descrições e cores personalizadas.</p>
-                <a href="https://github.com/VyttorRamos/SaveMemories" target="_blank" class="btn">
-                    <i class="fa-brands fa-github"></i> <span data-i18n="btnCode">Ver Código</span>
-                </a>
-            </div>
-
-            <div class="card">
-                <h3><i class="fa-solid fa-chart-line"></i> TMAnalyzer</h3>
-                <div class="project-tags">
-                    <span class="tag">JavaScript (Chart.js)</span>
-                    <span class="tag">HTML | CSS (Tailwind)</span>
-                </div>
-                <p data-i18n="projectTMAnalyzerDesc">Desenvolvimento de um painel gerencial interativo e de alto nível para análise de Tempo Médio de Atendimento (TMA).</p>
-                <a href="https://github.com/VyttorRamos/TMAnalyzer" target="_blank" class="btn">
-                    <i class="fa-brands fa-github"></i> <span data-i18n="btnCode">Ver Código</span>
-                </a>
-                <a href="https://vyttorramos.github.io/TMAnalyzer/" target="_blank" class="btn">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="btnApp">Ver Aplicação</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="fade-in" style="animation-delay: 0.6s;">
-        <h2 data-i18n="contactTitle"><i class="fa-solid fa-address-card"></i> Contato</h2>
-        <div class="contact-links">
-            <p><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> <a href="mailto:vyttorcamillo7@gmail.com">vyttorcamillo7@gmail.com</a></p>
-            <p><i class="fa-brands fa-linkedin"></i> <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/vyttor-camillo" target="_blank">linkedin.com/in/vyttor-camillo</a></p>
-            <p><i class="fa-brands fa-github"></i> <strong>GitHub:</strong> <a href="https://github.com/VyttorRamos" target="_blank">github.com/VyttorRamos</a></p>
-        </div>
-    </section>
-
-    <footer class="fade-in" style="animation-delay: 0.8s;">
-        <p data-i18n="footerText">© 2026 Vyttor Camillo - Todos os direitos reservados</p>
-    </footer>
-
-    <script>
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const body = document.body;
-
-        // dark mode
-        if (localStorage.getItem('theme') === 'light') {
-            body.classList.add('light-theme');
-            themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i> Modo Escuro';
-        }
-
-        themeToggleBtn.addEventListener('click', () => {
-            body.classList.toggle('light-theme');
-            const isLight = body.classList.contains('light-theme');
-            localStorage.setItem('theme', isLight ? 'light' : 'dark');
-            themeToggleBtn.innerHTML = isLight ? '<i class="fa-solid fa-moon"></i> Modo Escuro' : '<i class="fa-solid fa-sun"></i> Modo Claro';
-        });
-
-        // idioma
-        const langToggleBtn = document.getElementById('lang-toggle');
-        let currentLang = localStorage.getItem('lang') || 'pt';
-
-        const translations = {
-            pt: {
-                subtitle: '<i class="fa-solid fa-headset"></i> Suporte Técnico N2 | <i class="fa-solid fa-laptop-code"></i> Estudante de ADS | <i class="fa-solid fa-shield-halved"></i> Cybersegurança',
-                downloadCv: "Baixar Currículo",
-                aboutTitle: '<i class="fa-solid fa-user-tie"></i> Sobre Mim',
-                aboutText: "Estudante de Análise e Desenvolvimento de Sistemas pelo SENAI Félix Guisard e Suporte Técnico N2, com vivência prática em infraestrutura, controle de acesso e vulnerabilidades operacionais. Possuo sólida base em Python, C++, SQL, redes e boas práticas de segurança, com o objetivo de direcionar minha carreira para Cybersegurança. Já desenvolvi diversos sistemas na prática, destacando-se plataformas de gestão de documentação e painéis interativos para análise de TMA.",
-                skillsTitle: "Principais Habilidades",
-                projectsTitle: '<i class="fa-solid fa-folder-open"></i> Projetos em Destaque',
-                tagDataStruct: "Estruturas de Dados",
-                projectNavalDesc: "Desenvolvimento de um jogo de batalha naval utilizando apenas C++ com foco detalhado em estruturas de dados.",
-                projectBookDesc: "Sistema para gerenciamento de uma biblioteca com motor de recomendação inteligente, focado no BackEnd.",
-                projectDriveDesc: "Sistema de monitoramento de velocidade para estacionamentos reais integrando hardware (IoT) e frontend.",
-                projectMemoriesDesc: "Desenvolvimento de um sistema para armazenar e gerenciar suas memórias com fotos, descrições e cores personalizadas.",
-                projectTMAnalyzerDesc: "Desenvolvimento de um painel gerencial interativo e de alto nível para análise de Tempo Médio de Atendimento (TMA).",
-                btnCode: "Ver Código",
-                btnApp: "Ver Aplicação",
-                contactTitle: '<i class="fa-solid fa-address-card"></i> Contato',
-                footerText: "© 2026 Vyttor Camillo - Todos os direitos reservados"
-            },
-            en: {
-                subtitle: '<i class="fa-solid fa-headset"></i> Tier 2 Tech Support | <i class="fa-solid fa-laptop-code"></i> Computer Systems Student | <i class="fa-solid fa-shield-halved"></i> Cybersecurity',
-                downloadCv: "Download CV",
-                aboutTitle: '<i class="fa-solid fa-user-tie"></i> About Me',
-                aboutText: "Systems Analysis and Development student at SENAI Félix Guisard and Tier 2 Technical Support, with practical experience in infrastructure, access control, and operational vulnerabilities. I have a solid foundation in Python, C++, SQL, networking, and security best practices, aiming to advance my career in Cybersecurity. I have built several systems from scratch, notably documentation management platforms and interactive dashboards for Average Handling Time (TMA) analysis.",
-                skillsTitle: "Core Skills",
-                projectsTitle: '<i class="fa-solid fa-folder-open"></i> Featured Projects',
-                tagDataStruct: "Data Structures",
-                projectNavalDesc: "Battleship game developed using C++ with a deep focus on data structures.",
-                projectBookDesc: "Library management system with an intelligent recommendation engine, focused on the backend.",
-                projectDriveDesc: "Speed monitoring system for parking lots integrating hardware (IoT) and frontend.",
-                projectMemoriesDesc: "Memory management system to store photos and descriptions with custom colors.",
-                projectTMAnalyzerDesc: "Development of an interactive, high-level management dashboard for Average Handling Time (TMA) analysis.",
-                btnCode: "View Code",
-                btnApp: "View App",
-                contactTitle: '<i class="fa-solid fa-address-card"></i> Contact',
-                footerText: "© 2026 Vyttor Camillo - All rights reserved"
-            }
-        };
-
-        function updateLanguage(lang) {
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                }
-            });
-
-            document.getElementById('hero-subtitle').innerHTML = translations[lang].subtitle;
-            langToggleBtn.innerHTML = lang === 'pt' ? '<i class="fa-solid fa-language"></i> EN' : '<i class="fa-solid fa-language"></i> PT';
-        }
-
-        langToggleBtn.addEventListener('click', () => {
-            currentLang = currentLang === 'pt' ? 'en' : 'pt';
-            localStorage.setItem('lang', currentLang);
-            updateLanguage(currentLang);
-        });
-
-        updateLanguage(currentLang);
-    </script>
+<body id="top">
+<header>
+  <a class="logo" href="#top">VC<span>.</span></a>
+  <nav>
+    <a href="#projetos" data-en="Work">Projetos</a>
+    <a href="#sobre" data-en="About">Sobre</a>
+    <a href="#contato" data-en="Contact">Contato</a>
+  </nav>
+  <button id="language" data-en="PT">EN</button>
+  <button id="theme" aria-label="Alternar tema">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path class="moon" d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+    </svg>
+  </button>
+</header>
+<main>
+  <section class="intro">
+    <div>
+      <p class="label" data-en="Software development">Desenvolvimento de software</p>
+      <h1>Vyttor Camillo<span>.</span></h1>
+      <p data-en="I lead the support team at GSoft and build web apps. My favorite projects start with a problem I’ve seen firsthand.">Lidero a equipe de suporte da GSoft e desenvolvo aplicações web. Meus projetos favoritos começam com um problema que encontrei no dia a dia.</p>
+      <div class="actions">
+        <a class="primary" href="#projetos" data-en="Explore work ↓">Ver projetos ↓</a>
+        <a href="CV/Vyttor%20Ramos%20Curriculo.pdf" download data-en="Download CV">Baixar currículo</a>
+      </div>
+    </div>
+    <svg class="desk" viewBox="0 0 460 345" aria-hidden="true" stroke="#181919" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf0">
+      <defs>
+        <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1b1b20" stroke="none"/></pattern>
+        <path id="spark" d="M0-16Q1-1 14 0Q1 1 0 16Q-1 1-14 0Q-1-1 0-16Z"/>
+      </defs>
+      <g fill="var(--accent)" stroke="none">
+        <use href="#spark" x="72" y="90"/><use href="#spark" x="382" y="140"/>
+        <use href="#spark" transform="translate(99 60) scale(.6)"/>
+        <use href="#spark" transform="translate(406 119) scale(.55)"/>
+      </g>
+      <path fill="url(#dots)" stroke="none" d="M12 253l312-42 126 49-237 79Z"/>
+      <path d="M289 213q141-36 76 45q-12 16 10 24M132 209Q-4 204 121 275" fill="none" stroke="var(--ink)"/>
+      <g transform="translate(116 36) rotate(-5 100 110)">
+        <path fill="#161719" d="M6 193l177-8 52 8v24l-51 14-178-8Z"/>
+        <path fill="#a8a79e" d="M8 0l174 0 52 23q6 2 6 12v154q0 10-9 12l-53 14Z"/>
+        <path fill="url(#dots)" stroke="none" d="M185 6l51 23v168l-51 15Z"/>
+        <rect width="184" height="216" rx="12"/>
+        <rect x="15" y="16" width="154" height="132" rx="13" fill="#cac8bb"/>
+        <path d="M28 41Q29 29 42 28Q89 23 144 28Q157 29 157 44V119Q157 133 143 134Q90 139 41 134Q28 134 28 121Z" fill="#284aff"/>
+        <g stroke="#fffdf0" stroke-width="7" fill="none">
+          <path class="eyes" d="M74 65v14m38-14v14"/>
+          <path d="M69 98q24 25 48 0"/>
+        </g>
+        <path d="M39 57V43l16-2" stroke="#95baff" fill="none"/>
+        <path d="M100 174h63" stroke-width="7"/>
+        <rect x="19" y="169" width="20" height="20" rx="3" fill="#ff7945"/>
+        <path d="M201 146v38m10-42v38m10-42v38" stroke-width="5"/>
+      </g>
+      <path d="M108 260l172 10 44 39v11l-202 9-44-14v-10Z" fill="#aaa99f"/>
+      <path d="M108 260l172 10 44 39-202 9-44-13Z"/>
+      <path d="M112 271l160 7m-166 5 178 5m-185 7 197 3" stroke-width="6" stroke-dasharray="9 6"/>
+      <path d="M150 308h90" stroke-width="6"/>
+      <path d="M349 293q7-27 34-16l23 16q10 18-23 20l-25-8q-10-3-9-12Z"/>
+      <path d="M356 283l30 9 10-5m-22 1-9-11" fill="none"/>
+      <g transform="translate(28 196)">
+        <path d="M12 8Q-18 5-7 34Q0 45 14 42" fill="none" stroke-width="9"/>
+        <path d="M5 0h59l-6 52q-22 10-46 0Z" fill="#ff7945"/>
+        <ellipse cx="34.5" rx="29.5" ry="7" fill="#242323"/>
+        <path d="M28-21c-13-19 13-19 0-39m15 38c-8-11 9-15 2-27" fill="none" stroke="var(--ink)"/>
+      </g>
+      <path d="M335 48l15-22m1 35 27-12m-18 30 23 1" stroke="var(--ink)" stroke-width="5"/>
+    </svg>
+  </section>
+  <section id="projetos">
+    <div class="heading"><h2 data-en="Selected work">Projetos selecionados</h2><a href="https://github.com/VyttorRamos?tab=repositories" data-en="All on GitHub ↗">Todos no GitHub ↗</a></div>
+    <div class="grid">
+      <article>
+        <a class="cover" style="background:#b7c9ff" href="https://github.com/VyttorRamos/TMAnalyzer" aria-label="TMAnalyzer — GitHub">
+          <svg viewBox="0 0 400 180" aria-hidden="true" fill="#fffdf3" stroke="#18191a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-6 200 90)"><rect x="96" y="30" width="224" height="134" rx="8" fill="#17191b"/><rect x="89" y="23" width="224" height="134" rx="8"/><path d="M89 46h224M101 35h2m8 0h2m8 0h2"/><circle cx="146" cy="101" r="34" fill="#3455ff"/><path d="M146 67v34l31 14a34 34 0 0 0-31-48" fill="#ff834c"/><circle cx="146" cy="101" r="15"/><path d="M201 75h89m-89 28h61m-61 28h75" stroke-width="10"/><path d="M273 103l7 53 12-13 14 20 10-7-14-20 18-4Z" fill="#ffda57"/></g></svg>
+        </a>
+        <h3>TMAnalyzer</h3>
+        <small>JavaScript · Chart.js · CSV</small>
+        <p data-en="I built this dashboard to track our team’s average handling time. It reads Digisac CSV files in the browser and flags overdue conversations.">Criei o painel para acompanhar o tempo médio de atendimento da equipe. Ele lê o CSV do Digisac no navegador e mostra quais atendimentos passaram do prazo.</p>
+        <div><a href="https://github.com/VyttorRamos/TMAnalyzer" data-en="View code ↗">Ver código ↗</a> <a href="https://vyttorramos.github.io/TMAnalyzer/" data-en="Open dashboard ↗">Abrir painel ↗</a></div>
+      </article>
+      <article>
+        <a class="cover" style="background:#ff9b6b" href="https://github.com/VyttorRamos/SmartDrive" aria-label="SmartDrive — GitHub">
+          <svg viewBox="0 0 400 180" aria-hidden="true" fill="#fffdf3" stroke="#18191a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M68 144h264M68 92h54M89 74h43M56 110h43"/><path d="M110 125v-25l30-12 28-36h67l33 35 34 10 9 28Z"/><path fill="#3254ff" d="M156 87l20-25h21v25Zm52 0V62h22l23 25Z"/><path d="M125 107h18m69-9h12"/><g stroke-width="12"><circle cx="158" cy="124" r="15"/><circle cx="266" cy="124" r="15"/></g><g transform="rotate(10 293 49)"><circle cx="293" cy="49" r="34" stroke="#17191b"/><circle cx="293" cy="49" r="28" stroke="#ed482b" stroke-width="5"/><text x="293" y="59" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="29" stroke="none" fill="#181818">20</text></g></svg>
+        </a>
+        <h3>SmartDrive</h3>
+        <small>ESP32 · Node.js · React Native</small>
+        <p data-en="How do you spot speeding in a parking lot with a 20 km/h limit? We used sensors to measure speed and a camera to capture the license plate.">Em um estacionamento com limite de 20 km/h, como identificar quem passou rápido demais? Usamos sensores para medir a velocidade e uma câmera para registrar a placa.</p>
+        <div><a href="https://github.com/VyttorRamos/SmartDrive" data-en="View code ↗">Ver código ↗</a></div>
+      </article>
+      <article>
+        <a class="cover" style="background:#f7d868" href="https://github.com/VyttorRamos/GastroMatch" aria-label="GastroMatch — GitHub">
+          <svg viewBox="0 0 400 180" aria-hidden="true" fill="#fffdf3" stroke="#18191a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="90" r="76"/><circle cx="200" cy="90" r="60" fill="#ff834c"/><path d="M160 70q0-25 33-17t36 20q31 8 13 37t-51 15q-49 3-31-55Z"/><circle cx="201" cy="89" r="21" fill="#ffcb31"/><path d="M92 31v39q0 10 10 10v66q5 8 10 0V80q10 0 10-10V31m-15 0v36M307 31q-19 7-19 63h11v52q5 8 10 0V31Z" transform="translate(-5 0)"/></svg>
+        </a>
+        <h3>GastroMatch</h3>
+        <small>React · Node.js · PostgreSQL</small>
+        <p data-en="A platform for learning to cook with chefs and restaurants. The project brings recipes and video lessons to web and mobile.">Uma plataforma para aprender a cozinhar com chefs e restaurantes. O projeto reúne receitas e videoaulas em versões para web e celular.</p>
+        <div><a href="https://github.com/VyttorRamos/GastroMatch" data-en="View code ↗">Ver código ↗</a></div>
+      </article>
+      <article>
+        <a class="cover" style="background:#a5d7b0" href="https://github.com/VyttorRamos/BookFinder" aria-label="BookFinder — GitHub">
+          <svg viewBox="0 0 400 180" aria-hidden="true" fill="#fffdf3" stroke="#18191a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-8 200 90)"><rect x="106" y="116" width="177" height="39" rx="10" fill="#3455ff"/><path d="M133 117v36m103-36v36m-85-20h65" fill="none"/><rect x="114" y="74" width="177" height="39" rx="10" fill="#ff7945"/><path d="M141 75v36m103-36v36m-85-20h65" fill="none"/><rect x="122" y="32" width="177" height="39" rx="10" fill="#fffbed"/><path d="M149 33v36m103-36v36m-85-20h65" fill="none"/><path d="M276 103l43 53" stroke-width="18"/><circle cx="250" cy="76" r="42" stroke-width="8" fill="#d1e9ff"/><path d="M225 75q1-20 24-24" stroke="white" stroke-width="7" fill="none"/></g></svg>
+        </a>
+        <h3>BookFinder</h3>
+        <small>Python · JavaScript · Google Books API</small>
+        <p data-en="Search by title, author or ISBN. The app queries Google Books and organizes covers, editions and reading recommendations.">Dá para procurar um livro pelo título, pelo autor ou pelo ISBN. A aplicação consulta o Google Books e organiza capas, edições e recomendações de leitura.</p>
+        <div><a href="https://github.com/VyttorRamos/BookFinder" data-en="View code ↗">Ver código ↗</a></div>
+      </article>
+    </div>
+  </section>
+  <section id="sobre">
+    <h2 data-en="About me">Sobre mim</h2>
+    <div>
+      <p data-en="At GSoft, I work with ERP systems and SQL. Part of my job is taking a customer’s description of a problem, reproducing it and tracking down the cause in the data.">Na GSoft, trabalho com ERP e SQL. Parte da minha rotina é pegar o relato de um cliente, reproduzir o erro e investigar nos dados o que aconteceu.</p>
+      <p data-en="While studying Systems Analysis and Development at SENAI Félix Guisard, I also worked on assistive technology research. I tested how smoothly a communication system could track head movements.">Durante o curso de Análise e Desenvolvimento de Sistemas no SENAI Félix Guisard, participei de uma iniciação científica em tecnologia assistiva. Testei o desempenho de um sistema que permite se comunicar por movimentos da cabeça.</p>
+      <p data-en="I’m looking for a junior developer role where I can put that experience to work building software.">Agora busco uma vaga de desenvolvedor júnior para levar essa experiência para a criação de software.</p>
+    </div>
+  </section>
+</main>
+<footer id="contato">
+  <h2 data-en="Get in touch">Vamos conversar?</h2>
+  <a href="mailto:vyttorcamillo7@gmail.com">vyttorcamillo7@gmail.com ↗</a>
+  <div><a href="https://github.com/VyttorRamos">GitHub ↗</a> <a href="https://www.linkedin.com/in/vyttor-camillo">LinkedIn ↗</a><a href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a></div>
+</footer>
+<script>
+  const language = document.querySelector('#language');
+  const theme = document.querySelector('#theme');
+  const labels = document.querySelectorAll('[data-en]');
+  labels.forEach(el => el.dataset.pt = el.textContent);
+  function render() {
+    const en = root.lang === 'en';
+    labels.forEach(el => el.textContent = en ? el.dataset.en : el.dataset.pt);
+    document.title = 'Vyttor Camillo — ' + (en ? 'Software development' : 'Desenvolvimento de software');
+    theme.setAttribute('aria-label', en ? 'Toggle dark mode' : 'Alternar modo escuro');
+    theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    language.setAttribute('aria-label', en ? 'Mudar para português' : 'Switch to English');
+  }
+  language.onclick = () => {
+    root.lang = root.lang === 'en' ? 'pt-BR' : 'en';
+    preference('lang', root.lang.slice(0,2));
+    render();
+  };
+  theme.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    preference('theme', root.dataset.theme);
+    render();
+  };
+  render();
+</script>
 </body>
-
 </html>
